@@ -2,3 +2,4 @@
 .venv/
 counts.json
 stats.json
+.*#
