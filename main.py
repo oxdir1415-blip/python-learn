@@ -275,3 +275,50 @@ def letter_counts(path):
 
 print(sorted(letter_counts("a.txt").items()))
 print(letter_counts("нет.txt"))
+
+# ---------- ЗАДАЧА: merge_stats ----------
+# (версия 1)
+#
+# ВХОД:  сколько угодно имён файлов: merge_stats("a.txt", "b.txt", ...)
+# ВЫХОД: словарь с суммарной статистикой:
+#        {"files": ?, "missing": ?, "lines": ?, "words": ?, "chars": ?}
+#        - files   -- сколько файлов реально прочитано
+#        - missing -- сколько файлов не нашлось
+#        - lines / words / chars -- суммы только по прочитанным
+#        - если ни один не найден: files=0, missing=сколько_передали, суммы 0
+#
+# Файлы, которые сейчас лежат рядом:
+#   a.txt -- 4 строки, 4 слова, 28 символов
+#   b.txt -- 2 строки, 3 слова, 13 символов
+#
+# Пример работы:
+#   print(merge_stats("a.txt", "b.txt"))
+#   {'files': 2, 'missing': 0, 'lines': 6, 'words': 7, 'chars': 41}
+#
+#   print(merge_stats("a.txt", "нет.txt"))
+#   {'files': 1, 'missing': 1, 'lines': 4, 'words': 4, 'chars': 28}
+#
+#   print(merge_stats())
+#   {'files': 0, 'missing': 0, 'lines': 0, 'words': 0, 'chars': 0}
+#
+# Шаги:
+#   1. def merge_stats(*paths)
+#   2. завести счётчики: files, missing, lines, words, chars -- с нуля
+#   3. перебрать paths, для каждого вызвать уже готовую file_stats(path)
+#   4. file_stats вернула None -> missing +1
+#      вернула словарь        -> files +1 и прибавить её числа к счётчикам
+#   5. вернуть итоговый словарь (ключи как в примере)
+#
+# Что пригодится:
+#   for p in paths:        перебор кортежа
+#   stats is None          "файл не нашли"
+#   stats["lines"]         достать число из словаря
+#   +=                     прибавить к счётчику
+
+def merge_stats(*paths):
+    ...твой код...
+
+
+print(merge_stats("a.txt", "b.txt"))
+print(merge_stats("a.txt", "нет.txt"))
+print(merge_stats())
