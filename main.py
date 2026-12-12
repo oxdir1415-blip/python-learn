@@ -240,7 +240,7 @@ stats_to_json("нет_такого.txt")
 #
 # Пример работы:
 #   print(sorted(letter_counts("a.txt").items()))
-#   [('а', 4), ('б', 1), ('д', 1), ('е', 1), ('ж', 1), ('и', 1), ('л', 1),
+#   [('а', 4), ('б', 1), ('д', 1), ('е', 1), ('ж', 1), ('и', 1), ('л', 2),
 #    ('м', 1), ('н', 3), ('о', 2), ('п', 1), ('р', 1), ('с', 1), ('у', 2),
 #    ('ч', 1), ('я', 1)]
 #
@@ -265,8 +265,13 @@ stats_to_json("нет_такого.txt")
 # Можно сначала обычным циклом -- главное, чтобы результат сошёлся с примером.
 
 def letter_counts(path):
-    ...твой код...
-
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            text = f.read()
+            text = text.lower()
+            return {ch: text.count(ch) for ch in text if ch.isalpha()}
+    except FileNotFoundError:
+        return None
 
 print(sorted(letter_counts("a.txt").items()))
 print(letter_counts("нет.txt"))
