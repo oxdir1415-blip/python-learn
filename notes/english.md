@@ -16,6 +16,27 @@
 
 Ещё не определён. Первый шаг — короткий тест (10 вопросов).
 
+## Слова
+
+### Слова 1 (из текста про платное обучение и фриланс)
+
+| Слово / фраза | Перевод | Пример |
+|---|---|---|
+| paid | платный | I study on a **paid** contract. |
+| tuition | плата за обучение | **Tuition** is expensive. |
+| contract | договор | I signed a **contract**. |
+| obligatory | обязательный | **Obligatory** job placement. |
+| job placement | распределение на работу | There is no **job placement** after college. |
+| both ways / it works both ways | в обе стороны / это палка о двух концах | It works **both ways**. |
+| remotely | удалённо | I want to work **remotely**. |
+| freelance | фриланс, на заказ | I take **freelance** orders. |
+| order | заказ | This is a small **order**. |
+| condition | условие | Three **conditions**. |
+| database | база данных | A bot with a **database**. |
+| estimate | оценивать (время, стоимость) | I can **estimate** the work in hours. |
+| internship | стажировка | An **internship** is more important. |
+| addition | дополнение | Freelance is an **addition**. |
+
 ## Журнал
 
 - 12.12.2026 — старт. Формат согласован, цель B2 к 2028.
