@@ -184,7 +184,7 @@ def file_stats(path):
     except FileNotFoundError:
         return None
 # print(file_stats("a.txt"))
-print(file_stats("нет_такого.txt"))
+# print(file_stats("нет_такого.txt"))
 
 # ---------- ЗАДАЧА: stats_to_json ----------
 #
@@ -220,8 +220,8 @@ def stats_to_json(path, out="stats.json"):
         json.dump(stats, f, ensure_ascii=False, indent=2)
     print(stats)
 
-stats_to_json("a.txt")
-stats_to_json("нет_такого.txt")
+# stats_to_json("a.txt")
+# stats_to_json("нет_такого.txt")
 
 # ---------- ЗАДАЧА: letter_counts ----------
 # (версия 2 -- если видишь эту строку, редактор читает файл с диска)
@@ -273,8 +273,8 @@ def letter_counts(path):
     except FileNotFoundError:
         return None
 
-print(sorted(letter_counts("a.txt").items()))
-print(letter_counts("нет.txt"))
+# print(sorted(letter_counts("a.txt").items()))
+# print(letter_counts("нет.txt"))
 
 # ---------- ЗАДАЧА: merge_stats ----------
 # (версия 1)
@@ -336,3 +336,24 @@ def merge_stats(*paths):
 print(merge_stats("a.txt", "b.txt"))
 print(merge_stats("a.txt", "нет.txt"))
 print(merge_stats())
+
+# ---------- ЗАДАЧА: разбить на модули ----------
+#
+# Сейчас все функции лежат в одном main.py. Надо разделить на два файла.
+#
+# Шаги:
+#   1. Создать рядом файл textstats.py
+#   2. Перенести туда file_stats, merge_stats, stats_to_json
+#      (import json тоже нужен там -- он нужен stats_to_json)
+#      В main.py этих def больше быть не должно.
+#   3. В main.py написать import textstats
+#      и вызывать через точку:  textstats.merge_stats("a.txt", "b.txt")
+#   4. Запустить python main.py -- вывод должен быть РОВНО такой же:
+#        {'files': 2, 'missing': 0, 'lines': 6, 'words': 7, 'chars': 41}
+#        {'files': 1, 'missing': 1, 'lines': 4, 'words': 4, 'chars': 28}
+#        {'files': 0, 'missing': 0, 'lines': 0, 'words': 0, 'chars': 0}
+#
+# Проверка, что модуль собрался:
+#   python -c "import textstats; print(textstats.merge_stats('a.txt'))"
+#
+# Теория: notes/conspect.md, раздел 10.
