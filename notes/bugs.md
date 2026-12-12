@@ -24,3 +24,14 @@
 **Путаница аргументов: `item.append(basket)`**
 Перепутал местами, что куда кладём.
 У строки нет метода `append` → `AttributeError`. Правильно: `basket.append(item)`.
+
+## 12.12.2026
+
+**`with open(...) as f` без `as f`**
+Написал `with open(out, "w", encoding="utf-8"):`, а ниже использовал `f`.
+`f` создаёт именно часть `as f`. Без неё переменной нет → `NameError: name 'f' is not defined`.
+`with open(p) as f:` == `f = open(p)` + авто-закрытие.
+
+**Опечатка в кодировке: `utf=8`**
+Знак `=` вместо дефиса. Python не найдёт такую кодировку → `LookupError`.
+Имена кодировок: `utf-8`, `cp1251`, `ascii`. Дефис, не равно.
