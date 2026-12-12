@@ -110,59 +110,78 @@
 #         counts[word] = counts.get(word, 0) + 1
 #
 #     return counts
-import json
+# import json
+#
+#
+# def count_words(text):
+#     """Считает, сколько раз встречается каждое слово. Регистр и запятые не важны."""
+#     words = text.lower().replace(',', '').split()
+#     counts = {}
+#     for w in words:
+#         counts[w] = counts.get(w, 0) + 1
+#     return counts
+#
+# def top_words(text, n):
+#     """Топ-n самых частых слов: [(слово, количество), ...] по убыванию."""
+#     counts = count_words(text)
+#     sorted_items = sorted(counts.items(), key=lambda item: item[1], reverse=True)
+#     return sorted_items[:n]
+#
+#
+# def save_counts(text, path="counts.json"):
+#     """Сохраняет счётчики слов в JSON-файл. Ничего не возвращает (None)."""
+#     # 1. Считаем слова и КЛАДЁМ результат в переменную.
+#     #    Просто count_words(text) без присваивания — посчитал и выбросил.
+#     counts = count_words(text)
+#
+#     # 2. open(...) as f: — открыли файл, а with гарантирует закрытие,
+#     #    когда блок закончится (даже если внутри случится ошибка).
+#     #    'w'             — писать, файл создаётся заново (старое СТИРАЕТСЯ)
+#     #    encoding=utf-8  — кириллица не превращается в кракозябры
+#     with open(path, 'w', encoding='utf-8') as f:
+#         # json.dump = «записать объект Python в файл как JSON-текст»
+#         #   counts              — что пишем (словарь)
+#         #   f                   — куда (тот открытый файл)
+#         #   ensure_ascii=False  — русские буквы остаются буквами, а не \u043c\u0430
+#         #   indent=2            — отступы 2 пробела, чтобы файл читался глазами
+#         json.dump(counts, f, ensure_ascii=False, indent=2)
+#
+# def load_counts(path="counts.json"):
+#     """Читает счётчики из JSON-файла и возвращает словарь."""
+#     # 'r' — читать (это режим по умолчанию, можно не указывать).
+#     # json.load — обратная операция: JSON-текст из файла -> объект Python (dict).
+#     # return обязателен, иначе в место вызова вернётся None.
+#     with open(path, 'r', encoding='utf-8') as f:
+#         return json.load(f)
+#
+#
+# # ---- ниже начинается исполнение ----
+# # Строки выше только ОБЪЯВЛЯЮТ функции: до вызова они просто лежат и ждут.
+# # Всё, что ниже, выполняется при запуске файла, сверху вниз.
+#
+# sample = "Мама мыла раму, мама мыла маму"
+#
+# print("1. Словарь:", count_words(sample))
+# print("2. Топ-2:", top_words(sample, 2))
+#
+# save_counts(sample)                              # записали в counts.json
+# print("3. Прочитали из файла:", load_counts())   # прочитали обратно тем же путём
 
+# import json
+#
+# with open("example.json", "r") as json_file:
+#     a = json.load(json_file)
+# print(a.keys())
 
-def count_words(text):
-    """Считает, сколько раз встречается каждое слово. Регистр и запятые не важны."""
-    words = text.lower().replace(',', '').split()
-    counts = {}
-    for w in words:
-        counts[w] = counts.get(w, 0) + 1
-    return counts
-
-def top_words(text, n):
-    """Топ-n самых частых слов: [(слово, количество), ...] по убыванию."""
-    counts = count_words(text)
-    sorted_items = sorted(counts.items(), key=lambda item: item[1], reverse=True)
-    return sorted_items[:n]
-
-
-def save_counts(text, path="counts.json"):
-    """Сохраняет счётчики слов в JSON-файл. Ничего не возвращает (None)."""
-    # 1. Считаем слова и КЛАДЁМ результат в переменную.
-    #    Просто count_words(text) без присваивания — посчитал и выбросил.
-    counts = count_words(text)
-
-    # 2. open(...) as f: — открыли файл, а with гарантирует закрытие,
-    #    когда блок закончится (даже если внутри случится ошибка).
-    #    'w'             — писать, файл создаётся заново (старое СТИРАЕТСЯ)
-    #    encoding=utf-8  — кириллица не превращается в кракозябры
-    with open(path, 'w', encoding='utf-8') as f:
-        # json.dump = «записать объект Python в файл как JSON-текст»
-        #   counts              — что пишем (словарь)
-        #   f                   — куда (тот открытый файл)
-        #   ensure_ascii=False  — русские буквы остаются буквами, а не \u043c\u0430
-        #   indent=2            — отступы 2 пробела, чтобы файл читался глазами
-        json.dump(counts, f, ensure_ascii=False, indent=2)
-
-def load_counts(path="counts.json"):
-    """Читает счётчики из JSON-файла и возвращает словарь."""
-    # 'r' — читать (это режим по умолчанию, можно не указывать).
-    # json.load — обратная операция: JSON-текст из файла -> объект Python (dict).
-    # return обязателен, иначе в место вызова вернётся None.
-    with open(path, 'r', encoding='utf-8') as f:
-        return json.load(f)
-
-
-# ---- ниже начинается исполнение ----
-# Строки выше только ОБЪЯВЛЯЮТ функции: до вызова они просто лежат и ждут.
-# Всё, что ниже, выполняется при запуске файла, сверху вниз.
-
-sample = "Мама мыла раму, мама мыла маму"
-
-print("1. Словарь:", count_words(sample))
-print("2. Топ-2:", top_words(sample, 2))
-
-save_counts(sample)                              # записали в counts.json
-print("3. Прочитали из файла:", load_counts())   # прочитали обратно тем же путём
+def file_stats(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            text = f.read()
+            count1 = len(text.splitlines())
+            count2 = len(text.split())
+            count3 = len(text)
+            return {"lines": count1, "words": count2, "chars": count3}
+    except FileNotFoundError:
+        return None
+print(file_stats("a.txt"))
+print(file_stats("нет_такого.txt"))
