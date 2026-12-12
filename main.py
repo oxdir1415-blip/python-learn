@@ -316,7 +316,21 @@ print(letter_counts("нет.txt"))
 #   +=                     прибавить к счётчику
 
 def merge_stats(*paths):
-    ...твой код...
+    files = 0
+    missing = 0
+    lines = 0
+    words = 0
+    chars = 0
+    for n in paths:
+        stats = file_stats(n)
+        if stats is None:
+            missing+=1
+        else:
+            files+=1
+            lines += stats["lines"]
+            words += stats["words"]
+            chars += stats["chars"]
+    return {"files": files, "missing": missing, "lines": lines, "words": words, "chars": chars }
 
 
 print(merge_stats("a.txt", "b.txt"))
