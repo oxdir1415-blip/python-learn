@@ -222,3 +222,30 @@ def stats_to_json(path, out="stats.json"):
 
 stats_to_json("a.txt")
 stats_to_json("нет_такого.txt")
+
+# ---------- ЗАДАЧА: letter_counts ----------
+#
+# Функция берёт текстовый файл и возвращает словарь:
+#   буква (в нижнем регистре) -> сколько раз она встречается
+# Пробелы, переводы строк и знаки препинания НЕ считаем.
+#
+# Пример (в a.txt лежит 4 русских слова):
+#   letter_counts("a.txt")   ->  {'а': 4, 'м': 2, 'у': 2, 'н': 3, ...}
+#   letter_counts("нет.txt") ->  None
+#
+# Написать тело функции ОДНИМ return с comprehension:
+#   return { что_положить : чем_посчитать  for  ч in ...  if  ... }
+#
+# Подсказки по кусочкам:
+#   text.lower()        все буквы в нижний регистр
+#   set(text.lower())   набор уникальных символов (каждый по разу)
+#   ch.isalpha()        True, если ch -- буква
+#   text.lower().count(ch)  сколько раз ch встречается в тексте
+#
+# Открытие файла и случай "файла нет" -- как в file_stats.
+
+def letter_counts(path):
+    ...твой код...
+
+print(letter_counts("a.txt"))
+print(letter_counts("нет.txt"))
