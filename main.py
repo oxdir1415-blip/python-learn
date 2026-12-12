@@ -208,8 +208,17 @@ print(file_stats("нет_такого.txt"))
 #
 # Понадобится: import json, json.dump(..., ensure_ascii=False, indent=2)
 #
-# def stats_to_json(path, out="stats.json"):
-#     ...твой код...
-#
-# stats_to_json("a.txt")
-# stats_to_json("нет_такого.txt")
+import json
+
+
+def stats_to_json(path, out="stats.json"):
+    stats = file_stats(path)
+    if stats is None:
+        print("Файл не найден")
+        return
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=2)
+    print(stats)
+
+stats_to_json("a.txt")
+stats_to_json("нет_такого.txt")
