@@ -502,3 +502,44 @@ if __name__ == "__main__":
 #        python stats.py            # должно быть понятное сообщение об ошибке
 #
 #   6. Прогнать: ruff check stats.py
+
+# ---------- ПРОЕКТ 1: CLI-утилита ----------
+#
+# Финал этапа "Инструменты". Надо оформить проект так, чтобы его
+# можно было показать человеку, который никогда его не видел.
+#
+# 1. pyproject.toml в корне проекта, внутри:
+#
+#      [tool.ruff]
+#      line-length = 100
+#
+#      [tool.ruff.lint]
+#      select = ["E", "F", "I"]
+#
+#      [tool.pytest.ini_options]
+#      testpaths = ["tests"]
+#
+#    После этого ruff начнёт проверять длину строк (E501),
+#    порядок импортов (I) и пустые строки (E3).
+#    Прогнать: ruff check . --fix  и  ruff format .
+#
+# 2. README.md в корне проекта. Внутри:
+#      - что это (одна фраза)
+#      - как запустить (команды)
+#      - пример вывода
+#      - как запустить тесты
+#      - какие технологии (Python, argparse, pytest, ruff)
+#
+# 3. Добавить в stats.py аргумент --version:
+#        parser.add_argument("--version", action="version",
+#                            version="stats 1.0")
+#    Проверить: python stats.py --version
+#
+# 4. Проверить всё вместе:
+#        python stats.py a.txt b.txt
+#        python stats.py a.txt b.txt --json
+#        pytest -q
+#        ruff check .
+#
+# 5. git add -A && git commit -m "Project 1: CLI utility"
+#    И запушить.
