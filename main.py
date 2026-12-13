@@ -463,3 +463,42 @@ if __name__ == "__main__":
 #      Потом вернуть как было.
 #
 #   6. git add -A && git commit -m "Add tests"
+
+# ---------- ЗАДАЧА: argparse ----------
+#
+# argparse -- стандартный модуль для разбора аргументов командной строки.
+# Он сам читает sys.argv, проверяет ошибки и печатает --help.
+#
+#   import argparse
+#
+#   parser = argparse.ArgumentParser(description="Статистика файлов")
+#   parser.add_argument("paths", nargs="+", help="файлы для подсчёта")
+#   parser.add_argument("--json", action="store_true", help="сохранить в JSON")
+#   parser.add_argument("--out", default="stats.json", help="имя JSON-файла")
+#   args = parser.parse_args()
+#
+#   args.paths  -> список файлов
+#   args.json   -> True/False
+#   args.out    -> строка
+#
+# ШАГИ:
+#   1. Создать файл stats.py (отдельная точка входа для CLI).
+#
+#   2. В нём: import argparse, import textstats
+#
+#   3. Описать парсер как выше (три аргумента).
+#
+#   4. Вся работа -- внутри if __name__ == "__main__":
+#      - вызвать textstats.merge_stats(*args.paths)
+#      - напечатать результат
+#      - если args.json -- сохранить через textstats.stats_to_json(
+#            args.paths[0], args.out)  только для первого файла
+#
+#   5. Проверить:
+#        python stats.py a.txt b.txt
+#        python stats.py a.txt b.txt --json
+#        python stats.py a.txt b.txt --json --out my.json
+#        python stats.py --help
+#        python stats.py            # должно быть понятное сообщение об ошибке
+#
+#   6. Прогнать: ruff check stats.py
