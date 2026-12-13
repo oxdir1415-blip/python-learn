@@ -173,169 +173,169 @@
 #     a = json.load(json_file)
 # print(a.keys())
 
-def file_stats(path):
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            text = f.read()
-            count1 = len(text.splitlines())
-            count2 = len(text.split())
-            count3 = len(text)
-            return {"lines": count1, "words": count2, "chars": count3}
-    except FileNotFoundError:
-        return None
-# print(file_stats("a.txt"))
-# print(file_stats("нет_такого.txt"))
-
-# ---------- ЗАДАЧА: stats_to_json ----------
+# def file_stats(path):
+#     try:
+#         with open(path, "r", encoding="utf-8") as f:
+#             text = f.read()
+#             count1 = len(text.splitlines())
+#             count2 = len(text.split())
+#             count3 = len(text)
+#             return {"lines": count1, "words": count2, "chars": count3}
+#     except FileNotFoundError:
+#         return None
+# # print(file_stats("a.txt"))
+# # print(file_stats("нет_такого.txt"))
 #
-# Функция берёт текстовый файл, считает в нём строки, слова и символы
-# и сохраняет эти три числа в JSON-файл.
+# # ---------- ЗАДАЧА: stats_to_json ----------
+# #
+# # Функция берёт текстовый файл, считает в нём строки, слова и символы
+# # и сохраняет эти три числа в JSON-файл.
+# #
+# # Пример:
+# #   stats_to_json("a.txt")
+# #       печатает  {'lines': 4, 'words': 4, 'chars': 28}
+# #       создаёт   stats.json с теми же числами
+# #
+# #   stats_to_json("нет_такого.txt")
+# #       печатает  файл не найден
+# #       stats.json НЕ создаёт
+# #
+# # Шаги:
+# #   1. взять статистику из file_stats(path)
+# #   2. если пришло None -- напечатать "файл не найден" и закончить
+# #   3. если словарь -- записать его в файл out (по умолчанию "stats.json")
+# #   4. напечатать словарь
+# #
+# # Понадобится: import json, json.dump(..., ensure_ascii=False, indent=2)
+# #
+# import json
 #
-# Пример:
-#   stats_to_json("a.txt")
-#       печатает  {'lines': 4, 'words': 4, 'chars': 28}
-#       создаёт   stats.json с теми же числами
 #
-#   stats_to_json("нет_такого.txt")
-#       печатает  файл не найден
-#       stats.json НЕ создаёт
+# def stats_to_json(path, out="stats.json"):
+#     stats = file_stats(path)
+#     if stats is None:
+#         print("Файл не найден")
+#         return
+#     with open(out, "w", encoding="utf-8") as f:
+#         json.dump(stats, f, ensure_ascii=False, indent=2)
+#     print(stats)
 #
-# Шаги:
-#   1. взять статистику из file_stats(path)
-#   2. если пришло None -- напечатать "файл не найден" и закончить
-#   3. если словарь -- записать его в файл out (по умолчанию "stats.json")
-#   4. напечатать словарь
+# # stats_to_json("a.txt")
+# # stats_to_json("нет_такого.txt")
 #
-# Понадобится: import json, json.dump(..., ensure_ascii=False, indent=2)
+# # ---------- ЗАДАЧА: letter_counts ----------
+# # (версия 2 -- если видишь эту строку, редактор читает файл с диска)
+# #
+# # ВХОД:  имя текстового файла
+# # ВЫХОД: словарь {буква: сколько раз встречается}
+# #        - буквы только строчные
+# #        - пробелы, переводы строк, знаки препинания НЕ считаем
+# #        - файла нет -> None
+# #
+# # В a.txt сейчас лежит:
+# #   бурмалда
+# #   анчоус
+# #   полина
+# #   женя
+# #
+# # Пример работы:
+# #   print(sorted(letter_counts("a.txt").items()))
+# #   [('а', 4), ('б', 1), ('д', 1), ('е', 1), ('ж', 1), ('и', 1), ('л', 2),
+# #    ('м', 1), ('н', 3), ('о', 2), ('п', 1), ('р', 1), ('с', 1), ('у', 2),
+# #    ('ч', 1), ('я', 1)]
+# #
+# #   print(letter_counts("нет.txt"))
+# #   None
+# #
+# # Порядок ключей в словаре не важен, поэтому сверяем через sorted(...items()).
+# #
+# # Шаги:
+# #   1. открыть файл и прочитать текст (как в file_stats)
+# #   2. сделать все буквы строчными
+# #   3. для каждой уникальной буквы записать в словарь: буква -> сколько раз
+# #   4. вернуть словарь
+# #
+# # Что пригодится (бери только нужное, не обязательно всё):
+# #   text.lower()           все буквы строчные
+# #   set(text)              уникальные символы, каждый по разу
+# #   ch.isalpha()           True, если ch -- буква, а не пробел/знак
+# #   text.count(ch)         сколько раз ch встречается в text
+# #   { ... for ... in ... } dict comprehension, см. notes/conspect.md раздел 6
+# #
+# # Можно сначала обычным циклом -- главное, чтобы результат сошёлся с примером.
 #
-import json
-
-
-def stats_to_json(path, out="stats.json"):
-    stats = file_stats(path)
-    if stats is None:
-        print("Файл не найден")
-        return
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(stats, f, ensure_ascii=False, indent=2)
-    print(stats)
-
-# stats_to_json("a.txt")
-# stats_to_json("нет_такого.txt")
-
-# ---------- ЗАДАЧА: letter_counts ----------
-# (версия 2 -- если видишь эту строку, редактор читает файл с диска)
+# def letter_counts(path):
+#     try:
+#         with open(path, "r", encoding="utf-8") as f:
+#             text = f.read()
+#             text = text.lower()
+#             return {ch: text.count(ch) for ch in text if ch.isalpha()}
+#     except FileNotFoundError:
+#         return None
 #
-# ВХОД:  имя текстового файла
-# ВЫХОД: словарь {буква: сколько раз встречается}
-#        - буквы только строчные
-#        - пробелы, переводы строк, знаки препинания НЕ считаем
-#        - файла нет -> None
+# # print(sorted(letter_counts("a.txt").items()))
+# # print(letter_counts("нет.txt"))
 #
-# В a.txt сейчас лежит:
-#   бурмалда
-#   анчоус
-#   полина
-#   женя
+# # ---------- ЗАДАЧА: merge_stats ----------
+# # (версия 1)
+# #
+# # ВХОД:  сколько угодно имён файлов: merge_stats("a.txt", "b.txt", ...)
+# # ВЫХОД: словарь с суммарной статистикой:
+# #        {"files": ?, "missing": ?, "lines": ?, "words": ?, "chars": ?}
+# #        - files   -- сколько файлов реально прочитано
+# #        - missing -- сколько файлов не нашлось
+# #        - lines / words / chars -- суммы только по прочитанным
+# #        - если ни один не найден: files=0, missing=сколько_передали, суммы 0
+# #
+# # Файлы, которые сейчас лежат рядом:
+# #   a.txt -- 4 строки, 4 слова, 28 символов
+# #   b.txt -- 2 строки, 3 слова, 13 символов
+# #
+# # Пример работы:
+# #   print(merge_stats("a.txt", "b.txt"))
+# #   {'files': 2, 'missing': 0, 'lines': 6, 'words': 7, 'chars': 41}
+# #
+# #   print(merge_stats("a.txt", "нет.txt"))
+# #   {'files': 1, 'missing': 1, 'lines': 4, 'words': 4, 'chars': 28}
+# #
+# #   print(merge_stats())
+# #   {'files': 0, 'missing': 0, 'lines': 0, 'words': 0, 'chars': 0}
+# #
+# # Шаги:
+# #   1. def merge_stats(*paths)
+# #   2. завести счётчики: files, missing, lines, words, chars -- с нуля
+# #   3. перебрать paths, для каждого вызвать уже готовую file_stats(path)
+# #   4. file_stats вернула None -> missing +1
+# #      вернула словарь        -> files +1 и прибавить её числа к счётчикам
+# #   5. вернуть итоговый словарь (ключи как в примере)
+# #
+# # Что пригодится:
+# #   for p in paths:        перебор кортежа
+# #   stats is None          "файл не нашли"
+# #   stats["lines"]         достать число из словаря
+# #   +=                     прибавить к счётчику
 #
-# Пример работы:
-#   print(sorted(letter_counts("a.txt").items()))
-#   [('а', 4), ('б', 1), ('д', 1), ('е', 1), ('ж', 1), ('и', 1), ('л', 2),
-#    ('м', 1), ('н', 3), ('о', 2), ('п', 1), ('р', 1), ('с', 1), ('у', 2),
-#    ('ч', 1), ('я', 1)]
+# def merge_stats(*paths):
+#     files = 0
+#     missing = 0
+#     lines = 0
+#     words = 0
+#     chars = 0
+#     for n in paths:
+#         stats = file_stats(n)
+#         if stats is None:
+#             missing+=1
+#         else:
+#             files+=1
+#             lines += stats["lines"]
+#             words += stats["words"]
+#             chars += stats["chars"]
+#     return {"files": files, "missing": missing, "lines": lines, "words": words, "chars": chars }
 #
-#   print(letter_counts("нет.txt"))
-#   None
 #
-# Порядок ключей в словаре не важен, поэтому сверяем через sorted(...items()).
-#
-# Шаги:
-#   1. открыть файл и прочитать текст (как в file_stats)
-#   2. сделать все буквы строчными
-#   3. для каждой уникальной буквы записать в словарь: буква -> сколько раз
-#   4. вернуть словарь
-#
-# Что пригодится (бери только нужное, не обязательно всё):
-#   text.lower()           все буквы строчные
-#   set(text)              уникальные символы, каждый по разу
-#   ch.isalpha()           True, если ch -- буква, а не пробел/знак
-#   text.count(ch)         сколько раз ch встречается в text
-#   { ... for ... in ... } dict comprehension, см. notes/conspect.md раздел 6
-#
-# Можно сначала обычным циклом -- главное, чтобы результат сошёлся с примером.
-
-def letter_counts(path):
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            text = f.read()
-            text = text.lower()
-            return {ch: text.count(ch) for ch in text if ch.isalpha()}
-    except FileNotFoundError:
-        return None
-
-# print(sorted(letter_counts("a.txt").items()))
-# print(letter_counts("нет.txt"))
-
-# ---------- ЗАДАЧА: merge_stats ----------
-# (версия 1)
-#
-# ВХОД:  сколько угодно имён файлов: merge_stats("a.txt", "b.txt", ...)
-# ВЫХОД: словарь с суммарной статистикой:
-#        {"files": ?, "missing": ?, "lines": ?, "words": ?, "chars": ?}
-#        - files   -- сколько файлов реально прочитано
-#        - missing -- сколько файлов не нашлось
-#        - lines / words / chars -- суммы только по прочитанным
-#        - если ни один не найден: files=0, missing=сколько_передали, суммы 0
-#
-# Файлы, которые сейчас лежат рядом:
-#   a.txt -- 4 строки, 4 слова, 28 символов
-#   b.txt -- 2 строки, 3 слова, 13 символов
-#
-# Пример работы:
-#   print(merge_stats("a.txt", "b.txt"))
-#   {'files': 2, 'missing': 0, 'lines': 6, 'words': 7, 'chars': 41}
-#
-#   print(merge_stats("a.txt", "нет.txt"))
-#   {'files': 1, 'missing': 1, 'lines': 4, 'words': 4, 'chars': 28}
-#
-#   print(merge_stats())
-#   {'files': 0, 'missing': 0, 'lines': 0, 'words': 0, 'chars': 0}
-#
-# Шаги:
-#   1. def merge_stats(*paths)
-#   2. завести счётчики: files, missing, lines, words, chars -- с нуля
-#   3. перебрать paths, для каждого вызвать уже готовую file_stats(path)
-#   4. file_stats вернула None -> missing +1
-#      вернула словарь        -> files +1 и прибавить её числа к счётчикам
-#   5. вернуть итоговый словарь (ключи как в примере)
-#
-# Что пригодится:
-#   for p in paths:        перебор кортежа
-#   stats is None          "файл не нашли"
-#   stats["lines"]         достать число из словаря
-#   +=                     прибавить к счётчику
-
-def merge_stats(*paths):
-    files = 0
-    missing = 0
-    lines = 0
-    words = 0
-    chars = 0
-    for n in paths:
-        stats = file_stats(n)
-        if stats is None:
-            missing+=1
-        else:
-            files+=1
-            lines += stats["lines"]
-            words += stats["words"]
-            chars += stats["chars"]
-    return {"files": files, "missing": missing, "lines": lines, "words": words, "chars": chars }
-
-
-print(merge_stats("a.txt", "b.txt"))
-print(merge_stats("a.txt", "нет.txt"))
-print(merge_stats())
+# print(merge_stats("a.txt", "b.txt"))
+# print(merge_stats("a.txt", "нет.txt"))
+# print(merge_stats())
 
 # ---------- ЗАДАЧА: разбить на модули ----------
 #
@@ -357,3 +357,9 @@ print(merge_stats())
 #   python -c "import textstats; print(textstats.merge_stats('a.txt'))"
 #
 # Теория: notes/conspect.md, раздел 10.
+import textstats
+
+textstats.merge_stats("a.txt", "b.txt")
+print(textstats.merge_stats("a.txt", "b.txt"))
+print(textstats.merge_stats("a.txt", "нет.txt"))
+print(textstats.merge_stats())
