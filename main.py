@@ -415,3 +415,51 @@ if __name__ == "__main__":
 #
 # В конце: git add -A && git commit -m "Add ruff"
 # И дописать в notes/conspect.md короткий раздел 11 про ruff.
+
+# ---------- ЗАДАЧА: pytest ----------
+#
+# pytest -- фреймворк для автотестов. Ты пишешь функции-проверки,
+# а он сам их находит и запускает.
+#
+# Идея: тест -- это обычная функция, которая вызывает твой код
+# и сравнивает результат с ожидаемым через assert.
+#
+#   def test_something():
+#       assert 2 + 2 == 4          # если True -- тест прошёл
+#                                   # если False -- упал с AssertionError
+#
+# ШАГИ:
+#   1. Поставить pytest в venv:
+#        source .venv/bin/activate.fish
+#        python -m pip install pytest
+#
+#   2. Создать папку tests и в ней файл test_textstats.py
+#      (pytest сам находит файлы, чьё имя начинается с test_)
+#
+#   3. Написать в нём 4 теста:
+#
+#      test_file_stats_counts  -- file_stats("a.txt") возвращает
+#                                 lines=4, words=4, chars=28
+#                                 (сверять по ключам, не целиком)
+#
+#      test_missing_file       -- file_stats("нет.txt") is None
+#
+#      test_merge_two_files    -- merge_stats("a.txt", "b.txt") ==
+#                                 {"files": 2, "missing": 0,
+#                                  "lines": 6, "words": 7, "chars": 41}
+#
+#      test_merge_empty        -- merge_stats() == все нули
+#
+#      ВАЖНО: в тестах импорт такой:
+#          import textstats
+#      а вызовы -- textstats.merge_stats(...)
+#
+#   4. Запустить из папки проекта:
+#        pytest -v
+#      Ожидаемо: 4 passed.
+#
+#   5. Специально сломать один тест (поменять 28 на 27),
+#      убедиться, что pytest показал FAILED и объяснил, что не сошлось.
+#      Потом вернуть как было.
+#
+#   6. git add -A && git commit -m "Add tests"
