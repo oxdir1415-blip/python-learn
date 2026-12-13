@@ -359,10 +359,10 @@
 # Теория: notes/conspect.md, раздел 10.
 import textstats
 
-textstats.merge_stats("a.txt", "b.txt")
-print(textstats.merge_stats("a.txt", "b.txt"))
-print(textstats.merge_stats("a.txt", "нет.txt"))
-print(textstats.merge_stats())
+if __name__ == "__main__":
+    print(textstats.merge_stats("a.txt", "b.txt"))
+    print(textstats.merge_stats("a.txt", "нет.txt"))
+    print(textstats.merge_stats())
 
 # ---------- ЗАДАЧА: точка входа ----------
 #
@@ -383,3 +383,35 @@ print(textstats.merge_stats())
 #      -- пусто. Ни одной строки.
 #
 # Теория: notes/conspect.md, раздел 10, конец.
+
+# ---------- ЗАДАЧА: ruff ----------
+#
+# ruff -- линтер: находит ошибки, мёртвый код и плохой стиль.
+# Он же умеет форматировать код (как чёрный ящик, который всё выравнивает).
+#
+# Шаги в терминале (fish):
+#   1. Активировать venv:
+#        source .venv/bin/activate.fish
+#      (в приглашении появится "(.venv)")
+#
+#   2. Поставить ruff внутрь venv:
+#        python -m pip install ruff
+#
+#   3. Посмотреть, на что он ругается:
+#        ruff check .
+#      Ожидаемо: E501 (длинные строки), E302 (пустые строки между def),
+#      F401 (импорт, который не используется).
+#
+#   4. Дать ему исправить то, что можно автоматически:
+#        ruff check --fix .
+#      Потом ещё раз ruff check . -- должно стать меньше.
+#
+#   5. Отформатировать:
+#        ruff format .
+#
+#   6. Проверить, что программа не сломалась:
+#        python main.py
+#      -- те же три строки эталона.
+#
+# В конце: git add -A && git commit -m "Add ruff"
+# И дописать в notes/conspect.md короткий раздел 11 про ruff.
