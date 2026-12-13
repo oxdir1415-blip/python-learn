@@ -469,7 +469,7 @@ if __name__ == "__main__":
 # argparse -- стандартный модуль для разбора аргументов командной строки.
 # Он сам читает sys.argv, проверяет ошибки и печатает --help.
 #
-#   import argparse
+#       import argparse
 #
 #   parser = argparse.ArgumentParser(description="Статистика файлов")
 #   parser.add_argument("paths", nargs="+", help="файлы для подсчёта")

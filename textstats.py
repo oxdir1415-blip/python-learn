@@ -20,7 +20,6 @@ def stats_to_json(path, out="stats.json"):
         return
     with open(out, "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
-    print(stats)
 
 
 def merge_stats(*paths):
@@ -50,3 +49,8 @@ def merge_stats(*paths):
 # print(merge_stats("a.txt", "b.txt"))
 # print(merge_stats("a.txt", "нет.txt"))
 # print(merge_stats())
+
+
+def save_json(data, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
