@@ -36,7 +36,7 @@ def имя(параметр, другой=значение_по_умолчани
 ### Значение по умолчанию — ловушка
 
 ```python
-def add_item(item, basket=[]):   # ПЛОХО
+def add_item(item, basket=[]):  # ПЛОХО
     basket.append(item)
     return basket
 ```
@@ -63,16 +63,16 @@ def add_item(item, basket=None):
 ## 2. Словари
 
 ```python
-d = {"кот": 2, "пёс": 1}     # создание
-d["мышь"] = 5                # добавить / перезаписать
-d["кот"]                     # 2; если ключа нет -> KeyError
-d.get("кот")                 # 2; если ключа нет -> None (без ошибки)
-d.get("слон", 0)             # 0; свой дефолт вместо None
-"кот" in d                   # True
-len(d)                       # сколько пар
-d.keys() / d.values() / d.items()   # ключи / значения / пары (ключ, значение)
-del d["кот"]                 # удалить пару
-d.pop("кот", None)           # удалить и вернуть значение
+d = {"кот": 2, "пёс": 1}  # создание
+d["мышь"] = 5  # добавить / перезаписать
+d["кот"]  # 2; если ключа нет -> KeyError
+d.get("кот")  # 2; если ключа нет -> None (без ошибки)
+d.get("слон", 0)  # 0; свой дефолт вместо None
+"кот" in d  # True
+len(d)  # сколько пар
+d.keys() / d.values() / d.items()  # ключи / значения / пары (ключ, значение)
+del d["кот"]  # удалить пару
+d.pop("кот", None)  # удалить и вернуть значение
 ```
 
 Основные операции: ключ → значение, поиск по ключу быстрый
@@ -211,10 +211,10 @@ with open("data.json", "r", encoding="utf-8") as f:
 Короткая запись цикла, который что-то собирает. Читается справа налево.
 
 ```python
-[n * n for n in range(5)]                 # [0, 1, 4, 9, 16]      список
-{n: n * n for n in range(5)}              # {0: 0, 1: 1, ...}     словарь
-{n * n for n in range(5)}                 # {0, 1, 4, 9, 16}      множество
-[n for n in range(10) if n % 2 == 0]      # с условием: только чётные
+[n * n for n in range(5)]  # [0, 1, 4, 9, 16]      список
+{n: n * n for n in range(5)}  # {0: 0, 1: 1, ...}     словарь
+{n * n for n in range(5)}  # {0, 1, 4, 9, 16}      множество
+[n for n in range(10) if n % 2 == 0]  # с условием: только чётные
 ```
 
 Шаблон: `[что_положить for элемент in набор if условие]`
@@ -306,9 +306,10 @@ deactivate                                 # выйти
 def show(*args):
     print(args)
 
-show("a.txt")                # ('a.txt',)
-show("a.txt", "b.txt")       # ('a.txt', 'b.txt')
-show()                       # ()
+
+show("a.txt")  # ('a.txt',)
+show("a.txt", "b.txt")  # ('a.txt', 'b.txt')
+show()  # ()
 ```
 
 - `*args` в объявлении — «прими сколько угодно аргументов».
@@ -357,10 +358,12 @@ def total(*numbers):
 
 ```python
 import textstats
-print(textstats.file_stats("a.txt"))      # через точку
+
+print(textstats.file_stats("a.txt"))  # через точку
 
 from textstats import file_stats
-print(file_stats("a.txt"))                # напрямую
+
+print(file_stats("a.txt"))  # напрямую
 ```
 
 - `import textstats` — берём весь модуль, всё через `textstats.`.

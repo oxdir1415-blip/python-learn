@@ -21,6 +21,8 @@ def stats_to_json(path, out="stats.json"):
     with open(out, "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
     print(stats)
+
+
 def merge_stats(*paths):
     files = 0
     missing = 0
@@ -30,13 +32,19 @@ def merge_stats(*paths):
     for n in paths:
         stats = file_stats(n)
         if stats is None:
-            missing+=1
+            missing += 1
         else:
-            files+=1
+            files += 1
             lines += stats["lines"]
             words += stats["words"]
             chars += stats["chars"]
-    return {"files": files, "missing": missing, "lines": lines, "words": words, "chars": chars }
+    return {
+        "files": files,
+        "missing": missing,
+        "lines": lines,
+        "words": words,
+        "chars": chars,
+    }
 
 
 # print(merge_stats("a.txt", "b.txt"))

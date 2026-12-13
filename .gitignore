@@ -3,3 +3,4 @@
 counts.json
 stats.json
 .*#
+__pycache__/
