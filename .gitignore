@@ -8,3 +8,6 @@ P1/__pycache__/
 P1/.pytest_cache/
 P1/.ruff_cache/
 P1/stats.json
+stage1-tools/__pycache__/
+stage1-tools/.pytest_cache/
+stage2-oop/__pycache__/
