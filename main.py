@@ -531,15 +531,14 @@ if __name__ == "__main__":
 #      - какие технологии (Python, argparse, pytest, ruff)
 #
 # 3. Добавить в stats.py аргумент --version:
-#        parser.add_argument("--version", action="version",
-#                            version="stats 1.0")
+# parser.add_argument("--version", action="version",version="stats 1.0")
 #    Проверить: python stats.py --version
 #
 # 4. Проверить всё вместе:
-#        python stats.py a.txt b.txt
-#        python stats.py a.txt b.txt --json
-#        pytest -q
-#        ruff check .
+# python stats.py a.txt b.txt
+# python stats.py a.txt b.txt --json
+# pytest -q
+# ruff check .
 #
 # 5. git add -A && git commit -m "Project 1: CLI utility"
 #    И запушить.
