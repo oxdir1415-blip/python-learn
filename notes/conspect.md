@@ -526,3 +526,21 @@ class Item:
 
 `@dataclass` сам создаёт `__init__`, `__repr__`, `__eq__`. Поля пишутся с типом,
 без `self`. Методы можно добавлять как обычно.
+
+### Композиция
+
+Объект может хранить другие объекты (список объектов):
+
+```python
+class Cart:
+    def __init__(self):
+        self.items = []
+
+    def add(self, item):
+        self.items.append(item)
+
+    def total(self):
+        return sum(item.total() for item in self.items)
+```
+
+`for item in self.items` перебирает товары, у каждого вызывается его `total()`.

@@ -37,11 +37,23 @@ from dataclasses import dataclass
 
 @dataclass
 class Item:
-    ...твой код...
+    name: str
+    price: float
+    count: int=1
+    def total(self):
+        return self.price*self.count
 
 
 class Cart:
-    ...твой код...
+    def __init__(self):
+        self.items = []
+
+    def add(self, item):
+        self.items.append(item)                  # положить товар в список
+
+    def total(self):
+        return sum(item.total() for item in self.items)
+
 
 
 c = Cart()
