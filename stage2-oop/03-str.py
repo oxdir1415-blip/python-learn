@@ -26,8 +26,18 @@
 
 
 class Account:
-    ...твой код...
-
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance += amount
+    def withdraw(self, amount):
+        if self.balance<amount:
+            print('недостаточно средств')
+        else:
+            self.balance -= amount
+    def __str__(self):
+        return f'{self.owner}: {self.balance}'
 
 a = Account("Женя", 70)
 print(a)
