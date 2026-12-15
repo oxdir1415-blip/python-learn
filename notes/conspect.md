@@ -508,3 +508,21 @@ def __str__(self):
 ```
 
 Вызывать самому не нужно: `print(a)` и `str(a)` сделают это за тебя.
+
+### dataclass
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Item:
+    name: str
+    price: float
+    count: int = 1
+
+    def total(self):
+        return self.price * self.count
+```
+
+`@dataclass` сам создаёт `__init__`, `__repr__`, `__eq__`. Поля пишутся с типом,
+без `self`. Методы можно добавлять как обычно.

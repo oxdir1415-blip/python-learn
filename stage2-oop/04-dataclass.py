@@ -38,7 +38,11 @@ from dataclasses import dataclass
 
 @dataclass
 class Item:
-    ...твой код...
+    name : str
+    price : float
+    count : int = 1
+    def total(self):
+        return self.price*self.count
 
 
 i = Item("Хлеб", 1.5, 2)
