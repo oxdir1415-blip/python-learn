@@ -75,3 +75,5 @@
   5. `Server is not working` → `The server is not working` (нужен `the`).
   6. `I want ...` → `I want an internship` (не дописано; `an` перед гласным звуком).
   Повтор: `am` перед глаголом, `a/an` по звуку, `need to`, `for` со временем.
+- 15.12.2026 — Ex/7 исправлено: 4/6 верно (1, 3, 4, 5). Осталось: `in office` → `in an office`;
+  в 6 опечатка `intership` → `internship`.
