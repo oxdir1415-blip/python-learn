@@ -67,3 +67,11 @@
 - Сообщения об ошибках и traceback — переводить и понимать, а не гадать
 - Stack Overflow: читать принятые ответы целиком
 - 15.12.2026 — Ex/7 выдано: перевод 6 фраз (to be, a/an, need to, for, артикль the).
+- 15.12.2026 — Ex/7 сдано: 4 верно, 5 почти. Итог:
+  1. `I am learn Python two years` → `I have been learning Python for two years`.
+  2. `I work in office` → `I work in an office` (верное время, нужен `an`).
+  3. `I am need rate work` → `I need to estimate the work` (нет `am`, `need to`, `estimate`, `the`).
+  4. `This is a database` — верно.
+  5. `Server is not working` → `The server is not working` (нужен `the`).
+  6. `I want ...` → `I want an internship` (не дописано; `an` перед гласным звуком).
+  Повтор: `am` перед глаголом, `a/an` по звуку, `need to`, `for` со временем.
