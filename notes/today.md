@@ -1,5 +1,4 @@
 # Задача на сегодня
 
-- [x] ООП: Counter, Account, __str__, dataclass, композиция
-- [ ] Наследование: Animal / Dog / Cat (06-animals.py)
-- [x] Английский: Ex/7 — 6/6
+- [x] Наследование: Animal / Dog / Cat / Puppy (06-animals.py)
+- [ ] Следующая тема: super() и свой __init__ у ребёнка

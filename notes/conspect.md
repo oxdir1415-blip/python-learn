@@ -544,3 +544,26 @@ class Cart:
 ```
 
 `for item in self.items` перебирает товары, у каждого вызывается его `total()`.
+
+### Наследование
+
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+class Dog(Animal):
+    def speak(self):
+        return f"{self.name}: гав"
+
+class Puppy(Dog):
+    pass
+```
+
+- `class Dog(Animal):` — `Dog` получает всё от `Animal`, включая `__init__`.
+- Свой `speak` в ребёнке заменяет родительский (переопределение).
+- `Puppy(Dog)` без своего `__init__`/`speak` берёт их у родителей по цепочке.
+- `isinstance(p, Animal)` → `True` для наследника любого уровня.

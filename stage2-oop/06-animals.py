@@ -46,19 +46,23 @@
 
 
 class Animal:
-    ...твой код...
-
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "..."
 
 class Dog(Animal):
-    ...твой код...
+    def speak(self):
+        return f"{self.name}: гав"
 
 
 class Cat(Animal):
-    ...твой код...
+    def speak(self):
+        return f"{self.name}: мяу"
 
 
 class Puppy(Dog):
-    ...твой код...
+    pass
 
 
 a = Animal("Зверь")
