@@ -37,12 +37,16 @@
 
 
 class Animal:
-    ...твой код...
-
-
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return '...'
 class Dog(Animal):
-    ...твой код...
-
+    def __init__(self, name, breed):
+        super().__init__(name)
+        self.breed = breed
+    def speak(self):
+        return f"{self.name} ({self.breed}): гав"
 
 d = Dog("Шарик", "овчарка")
 print(d.name)
