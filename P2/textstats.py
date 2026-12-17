@@ -38,7 +38,29 @@
 
 
 class FileStats:
-    ...твой код...
+    def __init__(self, path):
+        self.path = path
+        try:
+            with open(path, encoding = 'utf-8') as f:
+                text = f.read()
+            self.ok = True
+            self.lines = len(text.splitlines())
+            self.words = len(text.split())
+            self.chars = len(text)
+        except FileNotFoundError:
+            self.ok = False
+            self.lines = 0
+            self.words = 0
+            self.chars = 0
+    def to_dict(self):
+        return {
+            'lines': self.lines,
+            'words': self.words,
+            'chars': self.chars
+        }
+    def __str__(self):
+        return f'{self.path}: {self.lines} строк, {self.words} слов, {self.chars} символов.'
+
 
 
 f = FileStats("a.txt")
