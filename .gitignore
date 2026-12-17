@@ -11,3 +11,7 @@ P1/stats.json
 stage1-tools/__pycache__/
 stage1-tools/.pytest_cache/
 stage2-oop/__pycache__/
+P2/__pycache__/
+P2/.pytest_cache/
+P2/.ruff_cache/
+P2/stats.json
