@@ -1,4 +1,5 @@
 # Задача на сегодня
 
-- [x] Английский: Ex/8 — 4/6
-- [ ] П2, шаг 1: класс FileStats (P2/textstats.py)
+- [x] П2 шаг 1: класс FileStats
+- [ ] П2 шаг 2: класс StatsReport (P2/stats.py)
+- [ ] Английский: Ex/9
