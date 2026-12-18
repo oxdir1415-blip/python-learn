@@ -589,3 +589,32 @@ class Dog(Animal):
 Класс сам читает файл в `__init__`, хранит поля `path`, `ok`, `lines`, `words`, `chars`.
 `to_dict()` отдаёт словарь для JSON, `__str__` — строку для print.
 Файла нет → `try/except FileNotFoundError` → `ok=False` и нули.
+
+### Композиция на практике: StatsReport
+
+```python
+class StatsReport:
+    def __init__(self):
+        self.files = []
+
+    def add(self, path):
+        self.files.append(FileStats(path))
+
+    def totals(self):
+        total_lines = 0
+        missing = 0
+        for f in self.files:
+            if not f.ok:
+                missing += 1
+            else:
+                total_lines += f.lines
+        return {'files': len(self.files), 'missing': missing, 'lines': total_lines, ...}
+
+    def save(self, path="stats.json"):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.totals(), f, ensure_ascii=False, indent=2)
+```
+
+- Объект хранит список других объектов, методы ходят по нему циклом.
+- `totals()` сначала копит суммы в переменных, потом одним `return` отдаёт словарь.
+- `save()` — тот же `json.dump`, что в П1, но данные берёт из `self.totals()`.

@@ -42,11 +42,43 @@
 # и создать report.json
 
 
+import json
+
 from textstats import FileStats
 
 
 class StatsReport:
-    ...твой код...
+    def __init__(self):
+        self.files = []
+
+    def add(self, path):
+        f = FileStats(path)
+        self.files.append(f)
+
+    def totals(self):
+        total_lines = 0
+        total_words = 0
+        total_chars = 0
+        missing = 0
+        for f in self.files:
+            if not f.ok:
+                missing += 1
+            else:
+                total_lines += f.lines
+                total_words += f.words
+                total_chars += f.chars
+        return {
+            'files': len(self.files),
+            'missing': missing,
+            'lines': total_lines,
+            'words': total_words,
+            'chars': total_chars
+            }
+
+    def save(self, path="stats.json"):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.totals(), f, ensure_ascii=False, indent=2)
+
 
 
 r = StatsReport()
