@@ -654,3 +654,24 @@ def main():
 
 - `for p in args.paths:` — `p` новая переменная (очередной путь), `args.paths` список путей.
 - `report.add(p)` — внутри цикла; `print` и `save` — после цикла, на уровне `for`.
+
+## П2, шаг 5: тесты классов (P2/tests/test_stats.py)
+
+```python
+import textstats
+from stats import StatsReport
+
+def test_file_stats_counts():
+    f = textstats.FileStats("a.txt")
+    assert f.ok
+    assert f.lines == 4
+
+def test_report_two_files():
+    r = StatsReport()
+    r.add("a.txt")
+    r.add("b.txt")
+    assert r.totals() == {"files": 2, "missing": 0, "lines": 6, "words": 7, "chars": 41}
+```
+
+Проверяем не функции, а объекты: создали, вызвали методы, сравнили поля/словарь.
+5 тестов зелёные, ruff чистый.

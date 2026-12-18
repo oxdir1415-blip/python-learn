@@ -42,3 +42,38 @@
 #
 # Потом специально сломай один тест (поменяй 28 на 27), запусти pytest,
 # посмотри FAILED и верни как было.
+import textstats
+from stats import StatsReport
+
+
+def test_file_stats_counts():
+    f = textstats.FileStats("a.txt")
+    assert f.ok
+    assert f.lines == 4
+    assert f.words == 4
+    assert f.chars == 28
+
+
+def test_missing_file():
+    f = textstats.FileStats("нет.txt")
+    assert not f.ok
+    assert f.to_dict() == {"lines": 0, "words": 0, "chars": 0}
+
+
+def test_report_two_files():
+    r = StatsReport()
+    r.add("a.txt")
+    r.add("b.txt")
+    assert r.totals() == {"files": 2, "missing": 0, "lines": 6, "words": 7, "chars": 41}
+
+
+def test_report_empty():
+    r = StatsReport()
+    assert r.totals() == {"files": 0, "missing": 0, "lines": 0, "words": 0, "chars": 0}
+
+
+def test_report_missing():
+    r = StatsReport()
+    r.add("a.txt")
+    r.add("нет.txt")
+    assert r.totals() == {"files": 2, "missing": 1, "lines": 4, "words": 4, "chars": 28}
