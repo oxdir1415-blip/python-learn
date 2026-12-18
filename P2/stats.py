@@ -79,13 +79,12 @@ class StatsReport:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(self.totals(), f, ensure_ascii=False, indent=2)
 
-
-
-r = StatsReport()
-r.add("a.txt")
-r.add("b.txt")
-print(r.totals())
-r.add("nope.txt")
-print(r.totals()["missing"])
-print(r.totals()["files"])
-r.save("report.json")
+if __name__ == "__main__":
+    r = StatsReport()
+    r.add("a.txt")
+    r.add("b.txt")
+    r.add("nope.txt")
+    print(r.totals())
+    print(r.totals()["missing"])
+    print(r.totals()["files"])
+    r.save("report.json")

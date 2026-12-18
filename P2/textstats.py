@@ -62,11 +62,11 @@ class FileStats:
         return f'{self.path}: {self.lines} строк, {self.words} слов, {self.chars} символов.'
 
 
-
-f = FileStats("a.txt")
-print(f.ok)
-print(f.to_dict())
-print(f)
-m = FileStats("нет.txt")
-print(m.ok)
-print(m.to_dict())
+if __name__ == '__main__':
+    f = FileStats("a.txt")
+    print(f.to_dict())
+    print(f)
+    m = FileStats("нет.txt")
+    print(m.to_dict())
+    print(f.ok)
+    print(m.ok)
