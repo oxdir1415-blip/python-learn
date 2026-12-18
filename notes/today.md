@@ -6,4 +6,4 @@
 - [ ] П2 шаг 4: CLI на argparse (P2/cli.py)
 - [ ] Английский: Ex/9
 - [x] П2 шаг 5: тесты в P2/tests/test_stats.py (5 проверок)
-- [ ] П2 шаг 6: README.md для P2
+- [x] П2 шаг 6: README.md для P2
