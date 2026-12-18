@@ -39,11 +39,23 @@
 #   ruff check .
 
 import argparse
+
 from stats import StatsReport
 
 
 def main():
-    ...твой код...
+    parser = argparse.ArgumentParser(prog="stats", description="Статистика файлов")
+    parser.add_argument("paths", nargs="+")          # один или больше путей
+    parser.add_argument("--json", action="store_true")  # флаг-переключатель
+    parser.add_argument("--out", default="stats.json")
+    parser.add_argument("--version", action="version", version="stats 2.0")
+    args = parser.parse_args()
+    report = StatsReport()
+    for p in args.paths:
+        report.add(p)
+    print(report.totals())
+    if args.json:
+        report.save(args.out)
 
 
 if __name__ == "__main__":

@@ -633,3 +633,24 @@ if __name__ == "__main__":
 
 При импорте `StatsReport` блок молчит, при запуске файла — выполняется.
 Порядок важен: сначала `add`, потом `print(totals())`, в конце `save`.
+
+## П2, шаг 4: CLI на классах (P2/cli.py)
+
+```python
+def main():
+    parser = argparse.ArgumentParser(prog="stats", description="Статистика файлов")
+    parser.add_argument("paths", nargs="+")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--out", default="stats.json")
+    parser.add_argument("--version", action="version", version="stats 2.0")
+    args = parser.parse_args()
+    report = StatsReport()
+    for p in args.paths:
+        report.add(p)
+    print(report.totals())
+    if args.json:
+        report.save(args.out)
+```
+
+- `for p in args.paths:` — `p` новая переменная (очередной путь), `args.paths` список путей.
+- `report.add(p)` — внутри цикла; `print` и `save` — после цикла, на уровне `for`.
